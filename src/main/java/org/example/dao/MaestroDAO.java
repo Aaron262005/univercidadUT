@@ -49,7 +49,7 @@ public class MaestroDAO {
     }
     public  boolean actualizarMaestro(Maestro maestro){
         boolean actualizado = false;
-        String sql = "UPDATE alumnos SET nombre = ?, curp = ?, puesto = ?, sueldo = ? WHERE numEmpleado = ? ";
+        String sql = "UPDATE maestros SET nombre = ?, curp = ?, puesto = ?, sueldo = ? WHERE numEmpleado = ? ";
         try(Connection connection = Conexion.conectar();
             PreparedStatement stm = connection.prepareStatement(sql);){
             stm.setString(1,maestro.getNombre());
