@@ -87,5 +87,22 @@ public class AlumnoDAO {
         }
         return actualizado;
     }
-    // DAR DE VAJA
+    // DAR DE VAJA ALUMNOS
+    public boolean darBaja(int numExpediente){
+        String sql = "DELETE FROM alumnos WHERE numExpediente = ?";
+        try(Connection connection = Conexion.conectar();
+        PreparedStatement stm = connection.prepareStatement(sql)){
+            stm.setInt(1,numExpediente);
+            if(stm.executeUpdate() > 0 ){
+                System.out.println("Alumno se elimino Correctamente");
+            }else {
+                System.out.println("No se encontro  el expediente");
+            }
+
+        }catch (SQLException err){
+            System.out.println("ERROR al eliminar alumno: "+ err.getMessage());
+            return false;
+        }
+        return false;
+    }
 }

@@ -18,6 +18,7 @@ public  class Menu {
     static Maestro maestro = new Maestro();
 
     static BufferedReader leer = new BufferedReader(new InputStreamReader(System.in));
+// INSCRIBIR A ALUMNO
 
     private static void inscribir()throws IOException {
         System.out.print("Numero de Expediente: ");
@@ -42,7 +43,7 @@ public  class Menu {
         }
 
     }
-
+// ACTUALIZAR TABLA ALUMNOS
     private static void actualizar() throws IOException{
         System.out.println("Numero de expediente");
         alumno.setNumExpediente(Integer.parseInt(leer.readLine()));
@@ -56,8 +57,18 @@ public  class Menu {
         alumno.setPromedio(Double.parseDouble(leer.readLine()));
         alumnoDAO.actualizar(alumno);
     }
-    private static void darBaja(){}
+    // DAR DE VAJA A UN ALUMNO
+
+    private static void darBaja()throws IOException{
+        System.out.println("\n----------Dar de baja Alumno----------");
+        System.out.println("Numero de expediente: ");
+        int numExpediente = Integer.parseInt(leer.readLine());
+        AlumnoDAO alumnoDAO = new AlumnoDAO();
+        alumnoDAO.darBaja(numExpediente);
+    }
+
     private static void buscar(){}
+// AGERGAR UN NUEVO MAESTRO 0 EMPLEADO
 
     private static void agregarMaestro() throws IOException{
         System.out.println("Número de empleado: ");
@@ -73,6 +84,7 @@ public  class Menu {
 
         maestroDAO.agreagrMaestro(maestro);
     }
+// ACTUALIZAR EMPLEADO
 
     private static void actualizarMaestro() throws IOException {
         System.out.println("Número de empleado: ");
@@ -88,6 +100,7 @@ public  class Menu {
 
         maestroDAO.actualizarMaestro(maestro);
     }
+// MOSTRAR MAESTROS
 
     private static void mostrarMaestros(){
         MaestroDAO maestroDAO = new MaestroDAO();
@@ -97,20 +110,31 @@ public  class Menu {
             System.out.println(maestro);
         }
     }
+    // ELIMINAR EMPLEADOS
+
+    private static void eliminarEmpleado()throws IOException{
+        System.out.println("\n----------Dar de baja a un Empleado----------");
+        System.out.println("Numero de Empleado: ");
+        int numEmpleado = Integer.parseInt(leer.readLine());
+        MaestroDAO maestroDAO = new MaestroDAO();
+        maestroDAO.eliminarEmpleado(numEmpleado);
+    }
+
     public static void menu() throws IOException {
         int salir = 0;
-        while (salir != 9){
+        while (salir != 10){
             System.out.println("----------Menu----------");
             System.out.println("1. Inscribir alumno");
             System.out.println("2. Mostrar Alumnos");
             System.out.println("3. Autualizar un Alumno");
             System.out.println("4. Dar de baja a un Alumno");
             System.out.println("5. Buscar Alumno");;
-            System.out.println("6. Agregar maestro");
-            System.out.println("7. Actualizar maestro");
-            System.out.println("8. Mostrar maestros");
-            System.out.println("9. Salir");
-            System.out.println("Elije una Opcion: ");
+            System.out.println("6. Agregar Empleados");
+            System.out.println("7. Actualizar Empleados");
+            System.out.println("8. Mostrar Empleados");
+            System.out.println("9. Eliminar Empleado");
+            System.out.println("10. Salir");
+            System.out.print("Elije una Opcion: ");
             salir = Integer.parseInt(leer.readLine());
 
             switch ((salir)){
@@ -132,7 +156,9 @@ public  class Menu {
                 break;
                 case 8:mostrarMaestros();
                 break;
-                case 9:
+                case 9: eliminarEmpleado();
+                break;
+                case 10:
                     System.out.println("Saliendo.................");
                     break;
                 default:

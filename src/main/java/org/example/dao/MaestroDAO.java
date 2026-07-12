@@ -73,4 +73,21 @@ public class MaestroDAO {
         }
         return actualizado;
     }
+    // DAR DE VALA A MAESTROS
+    public boolean eliminarEmpleado(int numEmpleado){
+        String sql = "DELETE FROM maestros WHERE numEmpleado = ?";
+        try(Connection connection = Conexion.conectar();
+        PreparedStatement stm = connection.prepareStatement(sql)){
+            stm.setInt(1,numEmpleado);
+            if(stm.executeUpdate() > 0){
+                System.out.println("Maestro se elimino Correctamente");
+            }else{
+                System.out.println("No se encontro expediente");
+            }
+        }catch (SQLException err){
+            System.out.println("ERROR al eliminar Empleado: "+ err.getMessage());
+            return false;
+        }
+        return false;
+    }
 }
