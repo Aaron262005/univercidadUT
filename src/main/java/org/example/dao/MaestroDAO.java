@@ -1,6 +1,7 @@
 package org.example.dao;
 
 import org.example.config.Conexion;
+import org.example.modelo.Alumno;
 import org.example.modelo.Maestro;
 import  java.sql.*;
 import java.util.ArrayList;
@@ -89,5 +90,29 @@ public class MaestroDAO {
             return false;
         }
         return false;
+    }
+    // BUSCAR ELMPLEADO
+    public Maestro buscarMaestro(int numEmpleado){
+        String sql = "SELECT * FROM maestros WHERE numEmpleado = ?";
+        Maestro maestro = null;
+        try(Connection conectar = Conexion.conectar();
+        PreparedStatement stm = conectar.prepareStatement(sql)){
+
+            stm.setInt(1,numEmpleado);
+            ResultSet rs = stm.executeQuery();
+
+            if(rs.next()){
+                System.out.println("\n----------DATOS DEL EMPLEADO----------");
+                System.out.println("Numero de Empleado: "+rs.getInt("numEmpleado"));
+                System.out.println("Nombre: "+rs.getString("nombre"));
+                System.out.println("CURP: "+rs.getString("curp"));
+                System.out.println("Puesto: "+rs.getString("puesto"));
+                System.out.println("Sueldo: "+rs.getDouble("sueldo"));
+            }
+        }catch (SQLException err){
+            System.out.println("ERROR al buscar Empleado"+err.getMessage());
+
+        }
+        return maestro;
     }
 }

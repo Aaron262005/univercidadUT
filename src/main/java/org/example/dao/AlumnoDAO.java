@@ -105,4 +105,29 @@ public class AlumnoDAO {
         }
         return false;
     }
+    // BUSCAR ALUMNO
+    public Alumno buscarAlumno(int numeroExpediente){
+        String sql = "SELECT * FROM alumnos WHERE numExpediente = ?";
+        Alumno alumno = null;
+        try(Connection conectar = Conexion.conectar();
+            PreparedStatement stm = conectar.prepareStatement(sql)){
+
+            stm.setInt(1,numeroExpediente);
+            ResultSet rs = stm.executeQuery();
+
+            if(rs.next()){
+                System.out.println("\n----------DATOS DEL ALUMNO----------");
+                System.out.println("Numero de Expediente: "+rs.getInt("numExpediente"));
+                System.out.println("Nombre: "+rs.getString("nombreAlum"));
+                System.out.println("CURP: "+rs.getString("curp"));
+                System.out.println("Grupo: "+rs.getString("grupo"));
+                System.out.println("Promedio: "+rs.getDouble("promedio"));
+
+            }
+        }catch (SQLException err){
+            System.out.println("ERROR al buscar Alumno"+ err.getMessage());
+        }
+        return alumno;
+
+    }
 }

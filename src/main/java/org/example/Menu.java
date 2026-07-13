@@ -66,8 +66,14 @@ public  class Menu {
         AlumnoDAO alumnoDAO = new AlumnoDAO();
         alumnoDAO.darBaja(numExpediente);
     }
-
-    private static void buscar(){}
+// BUSCAR ALUMNO
+    private static void buscarAlumno()throws IOException{
+        System.out.println("----------BUSCAR ALUMNO----------");
+        System.out.println("Numero de Expediente: ");
+        int numExpediente = Integer.parseInt(leer.readLine());
+        AlumnoDAO alumnoDAO = new AlumnoDAO();
+        Alumno alumno = alumnoDAO.buscarAlumno(numExpediente);
+    }
 // AGERGAR UN NUEVO MAESTRO 0 EMPLEADO
 
     private static void agregarMaestro() throws IOException{
@@ -119,10 +125,20 @@ public  class Menu {
         MaestroDAO maestroDAO = new MaestroDAO();
         maestroDAO.eliminarEmpleado(numEmpleado);
     }
+    // BUSCAR UN EMPLEADO
+    private static void buscarEmpleado()throws IOException{
+        System.out.println("-----------BUSCAR EMPLEADO-----------");
+        System.out.println("Numero de Empleado: ");
+        int numEmpleado = Integer.parseInt(leer.readLine());
+        MaestroDAO maestroDAO = new MaestroDAO();
+        Maestro maestro = maestroDAO.buscarMaestro(numEmpleado);
+
+
+    }
 
     public static void menu() throws IOException {
         int salir = 0;
-        while (salir != 10){
+        while (salir != 11){
             System.out.println("----------Menu----------");
             System.out.println("1. Inscribir alumno");
             System.out.println("2. Mostrar Alumnos");
@@ -133,7 +149,8 @@ public  class Menu {
             System.out.println("7. Actualizar Empleados");
             System.out.println("8. Mostrar Empleados");
             System.out.println("9. Eliminar Empleado");
-            System.out.println("10. Salir");
+            System.out.println("10. Buscar Empleado");
+            System.out.println("11. Salir");
             System.out.print("Elije una Opcion: ");
             salir = Integer.parseInt(leer.readLine());
 
@@ -146,19 +163,19 @@ public  class Menu {
                 break;
                 case 4: darBaja();
                 break;
-                case 5: buscar();
+                case 5: buscarAlumno();
                 break;
                 case 6: agregarMaestro();
-
                 break;
                 case 7:actualizarMaestro();
-
                 break;
                 case 8:mostrarMaestros();
                 break;
                 case 9: eliminarEmpleado();
                 break;
-                case 10:
+                case 10: buscarEmpleado();
+                break;
+                case 11:
                     System.out.println("Saliendo.................");
                     break;
                 default:
