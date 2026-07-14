@@ -1,7 +1,6 @@
 package org.example.dao;
 
 import org.example.config.Conexion;
-import org.example.modelo.Alumno;
 import org.example.modelo.Maestro;
 import  java.sql.*;
 import java.util.ArrayList;
@@ -24,7 +23,7 @@ public class MaestroDAO {
         }
         return agregar;
     }
-    public ArrayList<Maestro>cextraerMaestro(){
+    public static ArrayList<Maestro>extraerMaestro(){
         ArrayList<Maestro> maestros = new ArrayList<Maestro>();
         String sql = "SELECT * FROM maestros";
 

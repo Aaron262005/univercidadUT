@@ -1,6 +1,5 @@
 package org.example.dao;
 
-import com.mysql.cj.xdevapi.PreparableStatement;
 import org.example.config.Conexion;
 import org.example.modelo.Alumno;
 
@@ -34,7 +33,7 @@ public class AlumnoDAO {
     // MOSTRAR REGISTROS
     // Clase publica
     // nos va a regresar un areglo
-    public ArrayList<Alumno>cextraerAlumno(){
+    public static ArrayList<Alumno>extraerAlumno(){
         ArrayList<Alumno> alumnos = new ArrayList<Alumno>();
         String sql = "SELECT * FROM alumnos";
         // poner las dos lineas dentro de los parentesis del try

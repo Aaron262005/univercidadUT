@@ -2,7 +2,7 @@ package org.example.modelo;
 
 import java.util.Locale;
 
-public class PersonaUT {
+public abstract class PersonaUT {
     private String nombre;
     private String curp;
 
@@ -39,6 +39,8 @@ public class PersonaUT {
             this.curp = curp;
         }
     }
+    public abstract String mostrarTipoPersona();
+
     @Override
     public String toString(){
         return "Nombre: " + getNombre() + "\n"+

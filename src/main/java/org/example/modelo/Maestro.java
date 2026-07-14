@@ -1,6 +1,9 @@
 package org.example.modelo;
 
-public class Maestro extends PersonaUT{
+import org.example.interfaces.Ensenador;
+import org.example.interfaces.Evaluador;
+
+public class Maestro extends PersonaUT implements Ensenador, Evaluador {
     private int numEmpleado;
     private String puesto;
     private double sueldo;
@@ -51,11 +54,24 @@ public class Maestro extends PersonaUT{
         }
     }
     @Override
+    public String mostrarTipoPersona(){
+        return "----------EMPLEADO----------";
+    }
+    @Override
+    public void ensenar(){
+        System.out.println("El empleado "+getNombre()+" esta enseñando");
+    }
+    @Override
+    public void evaluar(){
+        System.out.println("El empleado "+getNombre()+ " esta evaluando a un alumno");
+    }
+    @Override
     public String toString(){
-        return "Numero de Empleado: " + getNumEmpleado() +"\n"+
+        return mostrarTipoPersona() +"\n"+
+                "Numero de Empleado: " + getNumEmpleado() +"\n"+
                "Nombre del Empleado: "+getNombre() + "\n"+
                "Puesto del Empleado: " + getPuesto()+ "\n"+
-               "Sueldo del Empleado: " + getSueldo() + "\n"+
-                "-----------------------------------------------------\n";
+               "Sueldo del Empleado: " + getSueldo();
+
     }
 }
